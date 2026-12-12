@@ -29,7 +29,7 @@ def serve(command, cwd, env, url):
                 with urlopen(url, timeout=2) as response:
                     if response.status == 200:
                         break
-            except (URLError, TimeoutError):
+            except URLError, TimeoutError:
                 pass
             time.sleep(0.2)
         else:
