@@ -21,6 +21,7 @@ test("访客重定向，必填校验和密码可见性", async ({ page }) => {
   const form = loginForm(page);
   await expect(form.submit).toBeVisible();
   await checkWidth(page);
+  await page.screenshot({ path: test.info().outputPath("login.png") });
   await form.submit.click();
   await expect(page.getByText("请输入用户名", { exact: true })).toBeVisible();
   await expect(page.getByText("请输入密码", { exact: true })).toBeVisible();
@@ -76,6 +77,7 @@ test("回车登录，刷新恢复，已登录重定向和退出", async ({ page 
   await expect(heading).toBeVisible();
   await expect(page.getByText(E2E_USERNAME, { exact: true })).toBeVisible();
   await checkWidth(page);
+  await page.screenshot({ path: test.info().outputPath("home.png") });
   await page.reload();
   await expect(heading).toBeVisible();
   await page.goto("/login");
