@@ -1,0 +1,10 @@
+from alembic import context
+
+from app.db.session import Base, engine
+from app.modules.auth.models import LoginSession  # noqa: F401
+from app.modules.users.models import User  # noqa: F401
+
+with engine.connect() as connection:
+    context.configure(connection=connection, target_metadata=Base.metadata)
+    with context.begin_transaction():
+        context.run_migrations()
