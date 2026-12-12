@@ -1,5 +1,6 @@
 from alembic import context
-from app.db.session import engine, Base
+
+from app.db.session import Base, engine
 from app.modules.auth.models import LoginSession  # noqa: F401
 from app.modules.users.models import User  # noqa: F401
 
