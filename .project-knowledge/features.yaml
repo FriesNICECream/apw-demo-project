@@ -1,0 +1,348 @@
+[
+  {
+    "archived": false,
+    "bindings": [
+      {
+        "kind": "file",
+        "node_id": "ad208a679c021980f7c02067",
+        "path": "docs/auth.md",
+        "repository": "apw-demo-project",
+        "symbol": "auth.md",
+        "version": "2cd8b5a7c9ca489659946371f990737124c1f2ce753c3f674c8fe727cee0e276"
+      }
+    ],
+    "description": "管理用户名密码登录、会话和退出。",
+    "flows": [],
+    "kind": "domain",
+    "name": "用户认证",
+    "parent": [],
+    "requirements": "requirements/185614462494e1dad898410b25792803.md"
+  },
+  {
+    "archived": false,
+    "bindings": [
+      {
+        "kind": "function",
+        "node_id": "d7475cc441d443d3e825d10a",
+        "path": "frontend/src/app/login/page.tsx",
+        "repository": "apw-demo-project",
+        "symbol": "LoginPage",
+        "version": "c940a01e300ecc9a1adb6b91939afc0e220603dbe2106c3c02ab4c93ac61b736"
+      },
+      {
+        "kind": "function",
+        "node_id": "aad54d5a46b9dcd2a1fa5dd9",
+        "path": "frontend/src/features/auth/login-form.tsx",
+        "repository": "apw-demo-project",
+        "symbol": "LoginForm",
+        "version": "1641e54bed63831a2024fa30ccdcec10d5c014bbe116b3405c4a5112c7e313e2"
+      },
+      {
+        "kind": "api",
+        "node_id": "5910e80d3088e5d2235c7556",
+        "path": "backend/app/modules/auth/router.py",
+        "repository": "apw-demo-project",
+        "symbol": "POST /login",
+        "version": "0f963d798786f483398650e7332b40938747a383ae3d4b9cbb41137d30fae2ab"
+      },
+      {
+        "kind": "function",
+        "node_id": "7e4ec76a1510712afc1979b6",
+        "path": "backend/app/modules/auth/router.py",
+        "repository": "apw-demo-project",
+        "symbol": "login",
+        "version": "0f963d798786f483398650e7332b40938747a383ae3d4b9cbb41137d30fae2ab"
+      },
+      {
+        "kind": "function",
+        "node_id": "06bc86c3136405f8d1f50634",
+        "path": "backend/app/modules/auth/service.py",
+        "repository": "apw-demo-project",
+        "symbol": "authenticate",
+        "version": "de93bfd47b75a1ea274e91dde3d07beba221e5f5413f48ec0b0f2eef68d70dad"
+      },
+      {
+        "kind": "function",
+        "node_id": "eb262c92c30e5030ff97c4d7",
+        "path": "backend/app/modules/auth/service.py",
+        "repository": "apw-demo-project",
+        "symbol": "create_session",
+        "version": "aa082587048f44f6140a565c96c04e1dd313ab6311285f72e13763bedd76ab12"
+      },
+      {
+        "kind": "file",
+        "node_id": "f61ea79ccf4799cac01d259f",
+        "path": "backend/app/core/config.py",
+        "repository": "apw-demo-project",
+        "symbol": "config.py",
+        "version": "98a2a7d2227fd4043cde08b82cff668e981afafa2895bf1bd9e7ca08bee7dcee"
+      },
+      {
+        "kind": "function",
+        "node_id": "48aa4a7914bc7a34e845d692",
+        "path": "backend/tests/test_auth.py",
+        "repository": "apw-demo-project",
+        "symbol": "test_lifecycle",
+        "version": "1fba2a5af604eaf4683d27e7050a50bd59641491b56445a75a4f40542740531a"
+      },
+      {
+        "kind": "function",
+        "node_id": "f8342fd503403ff459502113",
+        "path": "backend/tests/test_auth.py",
+        "repository": "apw-demo-project",
+        "symbol": "test_failures",
+        "version": "598fbd594e7857681a9a00ac21b5ab3196da5aac75064c0504f1281b57387e05"
+      },
+      {
+        "kind": "function",
+        "node_id": "56bb79bf019a34a908aefdd4",
+        "path": "backend/tests/test_auth.py",
+        "repository": "apw-demo-project",
+        "symbol": "test_request_checks",
+        "version": "dca950969d409ac28d505df33c4d73d3e454ce386f6a3ce1d3f10fc3e95c7e1a"
+      },
+      {
+        "kind": "function",
+        "node_id": "d07d21746e6b3c54a00ecd74",
+        "path": "backend/tests/test_auth.py",
+        "repository": "apw-demo-project",
+        "symbol": "test_throttle",
+        "version": "ce0f79bd39baea9240e30841b9866943681445c6b2663263eb34b031286d97b7"
+      },
+      {
+        "kind": "file",
+        "node_id": "5dda94e8e927b5f7d36931ab",
+        "path": "e2e/auth.spec.ts",
+        "repository": "apw-demo-project",
+        "symbol": "auth.spec.ts",
+        "version": "e6548358649f41c67b338bfef857dca3f8ea4a01d7b364a572b3c269a1ecfbe9"
+      }
+    ],
+    "description": "通过用户名和密码建立会话。",
+    "flows": [
+      "用户登录流程"
+    ],
+    "kind": "feature",
+    "name": "用户登录",
+    "parent": [
+      "用户认证"
+    ],
+    "requirements": "requirements/7d9dea8b4a1d4f6d273efddf155e542d.md"
+  },
+  {
+    "archived": false,
+    "bindings": [
+      {
+        "kind": "function",
+        "node_id": "4b335d5987b3068e6489fd01",
+        "path": "frontend/src/features/auth/session.ts",
+        "repository": "apw-demo-project",
+        "symbol": "currentUser",
+        "version": "7d27a310f4a87606714d9dab92680ed47b4eee7691263699962ea3c99f38675f"
+      },
+      {
+        "kind": "api",
+        "node_id": "2525391f603a93a44f12bef7",
+        "path": "backend/app/modules/auth/router.py",
+        "repository": "apw-demo-project",
+        "symbol": "GET /me",
+        "version": "0821c8f088b5fc1f1ae08961ce252ed72dcce73a48220225407383e42d249578"
+      },
+      {
+        "kind": "function",
+        "node_id": "8ccb20f2d276ee98ccdf0c23",
+        "path": "backend/app/modules/auth/router.py",
+        "repository": "apw-demo-project",
+        "symbol": "me",
+        "version": "0821c8f088b5fc1f1ae08961ce252ed72dcce73a48220225407383e42d249578"
+      },
+      {
+        "kind": "function",
+        "node_id": "7e85e0cf2408269156a6e7f1",
+        "path": "backend/app/modules/auth/service.py",
+        "repository": "apw-demo-project",
+        "symbol": "current_user",
+        "version": "4a777d404abccb4a4831ca7ff6dfde7257a701cc301673d42e49e7614fee5c36"
+      },
+      {
+        "kind": "class",
+        "node_id": "ddf472b8c571b728b4b3c888",
+        "path": "backend/app/modules/auth/models.py",
+        "repository": "apw-demo-project",
+        "symbol": "LoginSession",
+        "version": "d337189031c4611b7af2660e04d9964306a988ebd2285b969c1b644b00e1dfcf"
+      },
+      {
+        "kind": "file",
+        "node_id": "f61ea79ccf4799cac01d259f",
+        "path": "backend/app/core/config.py",
+        "repository": "apw-demo-project",
+        "symbol": "config.py",
+        "version": "98a2a7d2227fd4043cde08b82cff668e981afafa2895bf1bd9e7ca08bee7dcee"
+      },
+      {
+        "kind": "function",
+        "node_id": "8401bfd5fa23e92a84327afe",
+        "path": "backend/tests/test_auth.py",
+        "repository": "apw-demo-project",
+        "symbol": "test_invalidated",
+        "version": "a5b990423f36f0ba02dd47d3b07270e27a44d00fc56a18d931052a664e5c913a"
+      },
+      {
+        "kind": "function",
+        "node_id": "48aa4a7914bc7a34e845d692",
+        "path": "backend/tests/test_auth.py",
+        "repository": "apw-demo-project",
+        "symbol": "test_lifecycle",
+        "version": "1fba2a5af604eaf4683d27e7050a50bd59641491b56445a75a4f40542740531a"
+      }
+    ],
+    "description": "恢复有效会话并保护首页。",
+    "flows": [
+      "登录状态校验"
+    ],
+    "kind": "feature",
+    "name": "登录状态校验",
+    "parent": [
+      "用户认证"
+    ],
+    "requirements": "requirements/cf12e34588580434df8a0f92c9e2cf09.md"
+  },
+  {
+    "archived": false,
+    "bindings": [
+      {
+        "kind": "function",
+        "node_id": "78d81c0707015039a3db93d2",
+        "path": "frontend/src/features/auth/logout-button.tsx",
+        "repository": "apw-demo-project",
+        "symbol": "LogoutButton",
+        "version": "7f1e8040a36ec3f5664e49465a0c15ba9a4a16a0bbf2d4e71229f33b9ca8d251"
+      },
+      {
+        "kind": "api",
+        "node_id": "d35dca7aab5dcd5fea13b5b4",
+        "path": "backend/app/modules/auth/router.py",
+        "repository": "apw-demo-project",
+        "symbol": "POST /logout",
+        "version": "bb88e7f3b6212f4dd53449ad9764b2b711f2c6e17b5d93215a9f1282e6f80791"
+      },
+      {
+        "kind": "function",
+        "node_id": "e3c0e079f72057fae0b72355",
+        "path": "backend/app/modules/auth/router.py",
+        "repository": "apw-demo-project",
+        "symbol": "logout",
+        "version": "bb88e7f3b6212f4dd53449ad9764b2b711f2c6e17b5d93215a9f1282e6f80791"
+      },
+      {
+        "kind": "function",
+        "node_id": "9f5d38a075aac12bb225a8ee",
+        "path": "backend/app/modules/auth/service.py",
+        "repository": "apw-demo-project",
+        "symbol": "revoke_session",
+        "version": "8875b7d43450da5dd3a3cdb397f22e421406f79eb672f3d0b2f54f2188d00d79"
+      },
+      {
+        "kind": "function",
+        "node_id": "61f07d337c457101f8c440bb",
+        "path": "backend/tests/test_auth.py",
+        "repository": "apw-demo-project",
+        "symbol": "test_logout_only_here",
+        "version": "1c8f25f71727871a98e8628a272d9a28a9ca1be4fe8ebe3e03d1dc99f136a5d8"
+      },
+      {
+        "kind": "function",
+        "node_id": "48aa4a7914bc7a34e845d692",
+        "path": "backend/tests/test_auth.py",
+        "repository": "apw-demo-project",
+        "symbol": "test_lifecycle",
+        "version": "1fba2a5af604eaf4683d27e7050a50bd59641491b56445a75a4f40542740531a"
+      },
+      {
+        "kind": "file",
+        "node_id": "5dda94e8e927b5f7d36931ab",
+        "path": "e2e/auth.spec.ts",
+        "repository": "apw-demo-project",
+        "symbol": "auth.spec.ts",
+        "version": "e6548358649f41c67b338bfef857dca3f8ea4a01d7b364a572b3c269a1ecfbe9"
+      }
+    ],
+    "description": "撤销当前设备登录状态。",
+    "flows": [
+      "退出登录"
+    ],
+    "kind": "feature",
+    "name": "退出登录",
+    "parent": [
+      "用户认证"
+    ],
+    "requirements": "requirements/d05237b5633aaf087fafc3624e33d5d5.md"
+  },
+  {
+    "archived": false,
+    "bindings": [
+      {
+        "kind": "function",
+        "node_id": "1704d21bf5924c0719e47e71",
+        "path": "frontend/src/app/page.tsx",
+        "repository": "apw-demo-project",
+        "symbol": "HomePage",
+        "version": "0e14e8af4ab533b26bae9708eee37cbcff35d4a4bc4715ef0fb217aeb67dc3b1"
+      }
+    ],
+    "description": "已登录用户的访问入口。",
+    "flows": [],
+    "kind": "domain",
+    "name": "首页",
+    "parent": [],
+    "requirements": "requirements/289ede50651d1f2ea75898c11120f3ba.md"
+  },
+  {
+    "archived": false,
+    "bindings": [
+      {
+        "kind": "function",
+        "node_id": "1704d21bf5924c0719e47e71",
+        "path": "frontend/src/app/page.tsx",
+        "repository": "apw-demo-project",
+        "symbol": "HomePage",
+        "version": "0e14e8af4ab533b26bae9708eee37cbcff35d4a4bc4715ef0fb217aeb67dc3b1"
+      },
+      {
+        "kind": "function",
+        "node_id": "4b335d5987b3068e6489fd01",
+        "path": "frontend/src/features/auth/session.ts",
+        "repository": "apw-demo-project",
+        "symbol": "currentUser",
+        "version": "7d27a310f4a87606714d9dab92680ed47b4eee7691263699962ea3c99f38675f"
+      },
+      {
+        "kind": "function",
+        "node_id": "78d81c0707015039a3db93d2",
+        "path": "frontend/src/features/auth/logout-button.tsx",
+        "repository": "apw-demo-project",
+        "symbol": "LogoutButton",
+        "version": "7f1e8040a36ec3f5664e49465a0c15ba9a4a16a0bbf2d4e71229f33b9ca8d251"
+      },
+      {
+        "kind": "file",
+        "node_id": "5dda94e8e927b5f7d36931ab",
+        "path": "e2e/auth.spec.ts",
+        "repository": "apw-demo-project",
+        "symbol": "auth.spec.ts",
+        "version": "e6548358649f41c67b338bfef857dca3f8ea4a01d7b364a572b3c269a1ecfbe9"
+      }
+    ],
+    "description": "展示用户名、敬请期待及退出操作。",
+    "flows": [
+      "登录状态校验"
+    ],
+    "kind": "feature",
+    "name": "敬请期待",
+    "parent": [
+      "首页"
+    ],
+    "requirements": "requirements/568bf67f22083e7ed391a70c1efa2f62.md"
+  }
+]

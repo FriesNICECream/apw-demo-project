@@ -1,0 +1,17 @@
+{
+  "files": [
+    "features.yaml",
+    "flows.yaml",
+    "relations.yaml",
+    "requirements/185614462494e1dad898410b25792803.md",
+    "requirements/289ede50651d1f2ea75898c11120f3ba.md",
+    "requirements/568bf67f22083e7ed391a70c1efa2f62.md",
+    "requirements/7d9dea8b4a1d4f6d273efddf155e542d.md",
+    "requirements/cf12e34588580434df8a0f92c9e2cf09.md",
+    "requirements/d05237b5633aaf087fafc3624e33d5d5.md"
+  ],
+  "repositories": [
+    "apw-demo-project"
+  ],
+  "version": 1
+}

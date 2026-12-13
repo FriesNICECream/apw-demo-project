@@ -1,0 +1,890 @@
+[
+  {
+    "edges": [
+      {
+        "id": "e0",
+        "label": "",
+        "source": "form",
+        "target": "valid"
+      },
+      {
+        "id": "e1",
+        "label": "否",
+        "source": "valid",
+        "target": "empty"
+      },
+      {
+        "id": "e2",
+        "label": "是",
+        "source": "valid",
+        "target": "post"
+      },
+      {
+        "id": "e3",
+        "label": "受理",
+        "source": "post",
+        "target": "check"
+      },
+      {
+        "id": "e4",
+        "label": "异常",
+        "source": "post",
+        "target": "error"
+      },
+      {
+        "id": "e5",
+        "label": "否",
+        "source": "check",
+        "target": "denied"
+      },
+      {
+        "id": "e6",
+        "label": "是",
+        "source": "check",
+        "target": "issue"
+      },
+      {
+        "id": "e7",
+        "label": "",
+        "source": "issue",
+        "target": "cookie"
+      },
+      {
+        "id": "e8",
+        "label": "",
+        "source": "cookie",
+        "target": "home"
+      }
+    ],
+    "name": "用户登录流程",
+    "nodes": [
+      {
+        "bindings": [
+          {
+            "kind": "function",
+            "node_id": "d7475cc441d443d3e825d10a",
+            "path": "frontend/src/app/login/page.tsx",
+            "repository": "apw-demo-project",
+            "symbol": "LoginPage",
+            "version": "c940a01e300ecc9a1adb6b91939afc0e220603dbe2106c3c02ab4c93ac61b736"
+          },
+          {
+            "kind": "function",
+            "node_id": "aad54d5a46b9dcd2a1fa5dd9",
+            "path": "frontend/src/features/auth/login-form.tsx",
+            "repository": "apw-demo-project",
+            "symbol": "LoginForm",
+            "version": "1641e54bed63831a2024fa30ccdcec10d5c014bbe116b3405c4a5112c7e313e2"
+          }
+        ],
+        "description": "已登录时跳过表单。",
+        "id": "form",
+        "kind": "start",
+        "title": "填写登录表单",
+        "x": 0.0,
+        "y": 145.0
+      },
+      {
+        "bindings": [
+          {
+            "kind": "function",
+            "node_id": "aad54d5a46b9dcd2a1fa5dd9",
+            "path": "frontend/src/features/auth/login-form.tsx",
+            "repository": "apw-demo-project",
+            "symbol": "LoginForm",
+            "version": "1641e54bed63831a2024fa30ccdcec10d5c014bbe116b3405c4a5112c7e313e2"
+          }
+        ],
+        "description": "用户名去首尾空白，密码保持原样。",
+        "id": "valid",
+        "kind": "decision",
+        "title": "必填项是否完整？",
+        "x": 278.0,
+        "y": 145.0
+      },
+      {
+        "bindings": [
+          {
+            "kind": "function",
+            "node_id": "aad54d5a46b9dcd2a1fa5dd9",
+            "path": "frontend/src/features/auth/login-form.tsx",
+            "repository": "apw-demo-project",
+            "symbol": "LoginForm",
+            "version": "1641e54bed63831a2024fa30ccdcec10d5c014bbe116b3405c4a5112c7e313e2"
+          }
+        ],
+        "description": "留在表单，不发送请求。",
+        "id": "empty",
+        "kind": "end",
+        "title": "提示补全输入",
+        "x": 556.0,
+        "y": 0.0
+      },
+      {
+        "bindings": [
+          {
+            "kind": "function",
+            "node_id": "e63809891f075121f573b898",
+            "path": "frontend/src/features/auth/api.ts",
+            "repository": "apw-demo-project",
+            "symbol": "login",
+            "version": "cca5f732bfe1ddc1939dfcee7ad909293da65f028e391f3eae16eb84a7aba153"
+          },
+          {
+            "kind": "function",
+            "node_id": "55a6727dff6035c90249f48b",
+            "path": "frontend/src/features/auth/api.ts",
+            "repository": "apw-demo-project",
+            "symbol": "submit",
+            "version": "4864e75eee4d044e7bcc080dca1af338725c461cf4858a1c22cf381b8e12b36f"
+          },
+          {
+            "kind": "api",
+            "node_id": "5910e80d3088e5d2235c7556",
+            "path": "backend/app/modules/auth/router.py",
+            "repository": "apw-demo-project",
+            "symbol": "POST /login",
+            "version": "0f963d798786f483398650e7332b40938747a383ae3d4b9cbb41137d30fae2ab"
+          },
+          {
+            "kind": "function",
+            "node_id": "65ed22e2672c7eba44f18a5c",
+            "path": "backend/app/modules/auth/router.py",
+            "repository": "apw-demo-project",
+            "symbol": "require_origin",
+            "version": "57cda7b5ea8671b5fc98ea249b27a91191b8c67480b8c78ccebf7a192afeaba9"
+          },
+          {
+            "kind": "function",
+            "node_id": "a034db17eef632d6ce0d2ff0",
+            "path": "backend/app/modules/auth/router.py",
+            "repository": "apw-demo-project",
+            "symbol": "limit_login",
+            "version": "b80b5b4f0d176630ffe945667f66262cf35ce2e8fdf02558681f5a549cb1e9f3"
+          },
+          {
+            "kind": "class",
+            "node_id": "226756cc3f4c15e90fd27a2d",
+            "path": "backend/app/modules/auth/schemas.py",
+            "repository": "apw-demo-project",
+            "symbol": "Credentials",
+            "version": "40d5a21e074e674e1de9c8c564f5940b31b18827842686e130e2f11e0092a3ad"
+          }
+        ],
+        "description": "POST /api/v1/auth/login，校验来源、请求格式和频率。",
+        "id": "post",
+        "kind": "api",
+        "title": "提交登录请求",
+        "x": 556.0,
+        "y": 145.0
+      },
+      {
+        "bindings": [
+          {
+            "kind": "function",
+            "node_id": "06bc86c3136405f8d1f50634",
+            "path": "backend/app/modules/auth/service.py",
+            "repository": "apw-demo-project",
+            "symbol": "authenticate",
+            "version": "de93bfd47b75a1ea274e91dde3d07beba221e5f5413f48ec0b0f2eef68d70dad"
+          },
+          {
+            "kind": "function",
+            "node_id": "eaf609458a43117b257dc23d",
+            "path": "backend/app/modules/users/repository.py",
+            "repository": "apw-demo-project",
+            "symbol": "find_by_username",
+            "version": "96486c510addc028496c142a266eb6fb482b57ea019418b0f68f526ae07cd1e9"
+          },
+          {
+            "kind": "function",
+            "node_id": "c84a5d655ec04bade054e62b",
+            "path": "backend/app/core/security.py",
+            "repository": "apw-demo-project",
+            "symbol": "verify_password",
+            "version": "5faea069490ee0f01075497dff7d9e8eee0e57f845671f5162b95a855d34b01f"
+          },
+          {
+            "kind": "class",
+            "node_id": "c15882a314b5a93b198442a7",
+            "path": "backend/app/modules/users/models.py",
+            "repository": "apw-demo-project",
+            "symbol": "User",
+            "version": "3be298c0aac2da8584cab204100772a3ce21f35af3d8884befc04538d7e35bdb"
+          }
+        ],
+        "description": "查询用户，验证密码和启用状态。",
+        "id": "check",
+        "kind": "decision",
+        "title": "身份验证通过？",
+        "x": 834.0,
+        "y": 145.0
+      },
+      {
+        "bindings": [
+          {
+            "kind": "function",
+            "node_id": "7e4ec76a1510712afc1979b6",
+            "path": "backend/app/modules/auth/router.py",
+            "repository": "apw-demo-project",
+            "symbol": "login",
+            "version": "0f963d798786f483398650e7332b40938747a383ae3d4b9cbb41137d30fae2ab"
+          },
+          {
+            "kind": "function",
+            "node_id": "f8342fd503403ff459502113",
+            "path": "backend/tests/test_auth.py",
+            "repository": "apw-demo-project",
+            "symbol": "test_failures",
+            "version": "598fbd594e7857681a9a00ac21b5ab3196da5aac75064c0504f1281b57387e05"
+          }
+        ],
+        "description": "账号不存在、禁用或密码不匹配均返回 401。",
+        "id": "denied",
+        "kind": "end",
+        "title": "统一提示登录失败",
+        "x": 1112.0,
+        "y": 0.0
+      },
+      {
+        "bindings": [
+          {
+            "kind": "function",
+            "node_id": "aad54d5a46b9dcd2a1fa5dd9",
+            "path": "frontend/src/features/auth/login-form.tsx",
+            "repository": "apw-demo-project",
+            "symbol": "LoginForm",
+            "version": "1641e54bed63831a2024fa30ccdcec10d5c014bbe116b3405c4a5112c7e313e2"
+          },
+          {
+            "kind": "function",
+            "node_id": "56bb79bf019a34a908aefdd4",
+            "path": "backend/tests/test_auth.py",
+            "repository": "apw-demo-project",
+            "symbol": "test_request_checks",
+            "version": "dca950969d409ac28d505df33c4d73d3e454ce386f6a3ce1d3f10fc3e95c7e1a"
+          },
+          {
+            "kind": "function",
+            "node_id": "d07d21746e6b3c54a00ecd74",
+            "path": "backend/tests/test_auth.py",
+            "repository": "apw-demo-project",
+            "symbol": "test_throttle",
+            "version": "ce0f79bd39baea9240e30841b9866943681445c6b2663263eb34b031286d97b7"
+          }
+        ],
+        "description": "拒绝非法来源、错误格式或频繁请求。服务不可用时可重试。",
+        "id": "error",
+        "kind": "end",
+        "title": "提示错误并允许重试",
+        "x": 834.0,
+        "y": 290.0
+      },
+      {
+        "bindings": [
+          {
+            "kind": "function",
+            "node_id": "eb262c92c30e5030ff97c4d7",
+            "path": "backend/app/modules/auth/service.py",
+            "repository": "apw-demo-project",
+            "symbol": "create_session",
+            "version": "aa082587048f44f6140a565c96c04e1dd313ab6311285f72e13763bedd76ab12"
+          },
+          {
+            "kind": "class",
+            "node_id": "ddf472b8c571b728b4b3c888",
+            "path": "backend/app/modules/auth/models.py",
+            "repository": "apw-demo-project",
+            "symbol": "LoginSession",
+            "version": "d337189031c4611b7af2660e04d9964306a988ebd2285b969c1b644b00e1dfcf"
+          },
+          {
+            "kind": "file",
+            "node_id": "f61ea79ccf4799cac01d259f",
+            "path": "backend/app/core/config.py",
+            "repository": "apw-demo-project",
+            "symbol": "config.py",
+            "version": "98a2a7d2227fd4043cde08b82cff668e981afafa2895bf1bd9e7ca08bee7dcee"
+          },
+          {
+            "kind": "function",
+            "node_id": "937827c965fca9d5de112309",
+            "path": "backend/app/core/security.py",
+            "repository": "apw-demo-project",
+            "symbol": "token_digest",
+            "version": "2363356479c0619091157033120220a57af7cc1daf2106549e09c719496ebc29"
+          }
+        ],
+        "description": "SESSION_SECONDS 为 604800 秒。保存令牌摘要，替换当前浏览器旧会话。",
+        "id": "issue",
+        "kind": "database",
+        "title": "建立七天会话",
+        "x": 1112.0,
+        "y": 145.0
+      },
+      {
+        "bindings": [
+          {
+            "kind": "function",
+            "node_id": "7e4ec76a1510712afc1979b6",
+            "path": "backend/app/modules/auth/router.py",
+            "repository": "apw-demo-project",
+            "symbol": "login",
+            "version": "0f963d798786f483398650e7332b40938747a383ae3d4b9cbb41137d30fae2ab"
+          },
+          {
+            "kind": "function",
+            "node_id": "48aa4a7914bc7a34e845d692",
+            "path": "backend/tests/test_auth.py",
+            "repository": "apw-demo-project",
+            "symbol": "test_lifecycle",
+            "version": "1fba2a5af604eaf4683d27e7050a50bd59641491b56445a75a4f40542740531a"
+          }
+        ],
+        "description": "HttpOnly Cookie 有效期与服务端一致。",
+        "id": "cookie",
+        "kind": "action",
+        "title": "设置登录凭证",
+        "x": 1390.0,
+        "y": 145.0
+      },
+      {
+        "bindings": [
+          {
+            "kind": "function",
+            "node_id": "1704d21bf5924c0719e47e71",
+            "path": "frontend/src/app/page.tsx",
+            "repository": "apw-demo-project",
+            "symbol": "HomePage",
+            "version": "0e14e8af4ab533b26bae9708eee37cbcff35d4a4bc4715ef0fb217aeb67dc3b1"
+          },
+          {
+            "kind": "function",
+            "node_id": "4b335d5987b3068e6489fd01",
+            "path": "frontend/src/features/auth/session.ts",
+            "repository": "apw-demo-project",
+            "symbol": "currentUser",
+            "version": "7d27a310f4a87606714d9dab92680ed47b4eee7691263699962ea3c99f38675f"
+          }
+        ],
+        "description": "跳转至 /，按登录状态校验流程处理。",
+        "id": "home",
+        "kind": "end",
+        "title": "进入首页校验会话",
+        "x": 1668.0,
+        "y": 145.0
+      }
+    ],
+    "viewport": {
+      "x": 22.0,
+      "y": 42.0,
+      "zoom": 0.52
+    }
+  },
+  {
+    "edges": [
+      {
+        "id": "e0",
+        "label": "",
+        "source": "visit",
+        "target": "has"
+      },
+      {
+        "id": "e1",
+        "label": "否",
+        "source": "has",
+        "target": "none"
+      },
+      {
+        "id": "e2",
+        "label": "是",
+        "source": "has",
+        "target": "read"
+      },
+      {
+        "id": "e3",
+        "label": "异常",
+        "source": "read",
+        "target": "retry"
+      },
+      {
+        "id": "e4",
+        "label": "查询",
+        "source": "read",
+        "target": "check"
+      },
+      {
+        "id": "e5",
+        "label": "否",
+        "source": "check",
+        "target": "guest"
+      },
+      {
+        "id": "e6",
+        "label": "是",
+        "source": "check",
+        "target": "ok"
+      }
+    ],
+    "name": "登录状态校验",
+    "nodes": [
+      {
+        "bindings": [
+          {
+            "kind": "function",
+            "node_id": "1704d21bf5924c0719e47e71",
+            "path": "frontend/src/app/page.tsx",
+            "repository": "apw-demo-project",
+            "symbol": "HomePage",
+            "version": "0e14e8af4ab533b26bae9708eee37cbcff35d4a4bc4715ef0fb217aeb67dc3b1"
+          },
+          {
+            "kind": "function",
+            "node_id": "d7475cc441d443d3e825d10a",
+            "path": "frontend/src/app/login/page.tsx",
+            "repository": "apw-demo-project",
+            "symbol": "LoginPage",
+            "version": "c940a01e300ecc9a1adb6b91939afc0e220603dbe2106c3c02ab4c93ac61b736"
+          }
+        ],
+        "description": "每次访问均读取当前会话。",
+        "id": "visit",
+        "kind": "start",
+        "title": "访问首页或登录页",
+        "x": 0.0,
+        "y": 145.0
+      },
+      {
+        "bindings": [
+          {
+            "kind": "function",
+            "node_id": "4b335d5987b3068e6489fd01",
+            "path": "frontend/src/features/auth/session.ts",
+            "repository": "apw-demo-project",
+            "symbol": "currentUser",
+            "version": "7d27a310f4a87606714d9dab92680ed47b4eee7691263699962ea3c99f38675f"
+          }
+        ],
+        "description": "未携带凭证时不请求后端。",
+        "id": "has",
+        "kind": "decision",
+        "title": "携带会话凭证？",
+        "x": 278.0,
+        "y": 145.0
+      },
+      {
+        "bindings": [
+          {
+            "kind": "function",
+            "node_id": "d7475cc441d443d3e825d10a",
+            "path": "frontend/src/app/login/page.tsx",
+            "repository": "apw-demo-project",
+            "symbol": "LoginPage",
+            "version": "c940a01e300ecc9a1adb6b91939afc0e220603dbe2106c3c02ab4c93ac61b736"
+          }
+        ],
+        "description": "首页访客跳转 /login。",
+        "id": "none",
+        "kind": "end",
+        "title": "显示登录页",
+        "x": 556.0,
+        "y": 0.0
+      },
+      {
+        "bindings": [
+          {
+            "kind": "api",
+            "node_id": "2525391f603a93a44f12bef7",
+            "path": "backend/app/modules/auth/router.py",
+            "repository": "apw-demo-project",
+            "symbol": "GET /me",
+            "version": "0821c8f088b5fc1f1ae08961ce252ed72dcce73a48220225407383e42d249578"
+          },
+          {
+            "kind": "function",
+            "node_id": "8ccb20f2d276ee98ccdf0c23",
+            "path": "backend/app/modules/auth/router.py",
+            "repository": "apw-demo-project",
+            "symbol": "me",
+            "version": "0821c8f088b5fc1f1ae08961ce252ed72dcce73a48220225407383e42d249578"
+          },
+          {
+            "kind": "function",
+            "node_id": "4b335d5987b3068e6489fd01",
+            "path": "frontend/src/features/auth/session.ts",
+            "repository": "apw-demo-project",
+            "symbol": "currentUser",
+            "version": "7d27a310f4a87606714d9dab92680ed47b4eee7691263699962ea3c99f38675f"
+          }
+        ],
+        "description": "GET /api/v1/auth/me，不缓存响应。",
+        "id": "read",
+        "kind": "api",
+        "title": "查询当前用户",
+        "x": 556.0,
+        "y": 145.0
+      },
+      {
+        "bindings": [
+          {
+            "kind": "function",
+            "node_id": "7e85e0cf2408269156a6e7f1",
+            "path": "backend/app/modules/auth/service.py",
+            "repository": "apw-demo-project",
+            "symbol": "current_user",
+            "version": "4a777d404abccb4a4831ca7ff6dfde7257a701cc301673d42e49e7614fee5c36"
+          },
+          {
+            "kind": "function",
+            "node_id": "937827c965fca9d5de112309",
+            "path": "backend/app/core/security.py",
+            "repository": "apw-demo-project",
+            "symbol": "token_digest",
+            "version": "2363356479c0619091157033120220a57af7cc1daf2106549e09c719496ebc29"
+          },
+          {
+            "kind": "class",
+            "node_id": "ddf472b8c571b728b4b3c888",
+            "path": "backend/app/modules/auth/models.py",
+            "repository": "apw-demo-project",
+            "symbol": "LoginSession",
+            "version": "d337189031c4611b7af2660e04d9964306a988ebd2285b969c1b644b00e1dfcf"
+          },
+          {
+            "kind": "class",
+            "node_id": "c15882a314b5a93b198442a7",
+            "path": "backend/app/modules/users/models.py",
+            "repository": "apw-demo-project",
+            "symbol": "User",
+            "version": "3be298c0aac2da8584cab204100772a3ce21f35af3d8884befc04538d7e35bdb"
+          }
+        ],
+        "description": "摘要匹配、未到期且账号启用。查询不会延长七天期限。",
+        "id": "check",
+        "kind": "decision",
+        "title": "会话与账号有效？",
+        "x": 834.0,
+        "y": 145.0
+      },
+      {
+        "bindings": [
+          {
+            "kind": "function",
+            "node_id": "1704d21bf5924c0719e47e71",
+            "path": "frontend/src/app/page.tsx",
+            "repository": "apw-demo-project",
+            "symbol": "HomePage",
+            "version": "0e14e8af4ab533b26bae9708eee37cbcff35d4a4bc4715ef0fb217aeb67dc3b1"
+          },
+          {
+            "kind": "function",
+            "node_id": "d7475cc441d443d3e825d10a",
+            "path": "frontend/src/app/login/page.tsx",
+            "repository": "apw-demo-project",
+            "symbol": "LoginPage",
+            "version": "c940a01e300ecc9a1adb6b91939afc0e220603dbe2106c3c02ab4c93ac61b736"
+          }
+        ],
+        "description": "首页提示重新加载；登录页保留表单。",
+        "id": "retry",
+        "kind": "end",
+        "title": "服务异常",
+        "x": 834.0,
+        "y": 290.0
+      },
+      {
+        "bindings": [
+          {
+            "kind": "function",
+            "node_id": "8401bfd5fa23e92a84327afe",
+            "path": "backend/tests/test_auth.py",
+            "repository": "apw-demo-project",
+            "symbol": "test_invalidated",
+            "version": "a5b990423f36f0ba02dd47d3b07270e27a44d00fc56a18d931052a664e5c913a"
+          },
+          {
+            "kind": "function",
+            "node_id": "d7475cc441d443d3e825d10a",
+            "path": "frontend/src/app/login/page.tsx",
+            "repository": "apw-demo-project",
+            "symbol": "LoginPage",
+            "version": "c940a01e300ecc9a1adb6b91939afc0e220603dbe2106c3c02ab4c93ac61b736"
+          }
+        ],
+        "description": "过期、撤销或禁用返回 401。",
+        "id": "guest",
+        "kind": "end",
+        "title": "要求重新登录",
+        "x": 1112.0,
+        "y": 0.0
+      },
+      {
+        "bindings": [
+          {
+            "kind": "function",
+            "node_id": "1704d21bf5924c0719e47e71",
+            "path": "frontend/src/app/page.tsx",
+            "repository": "apw-demo-project",
+            "symbol": "HomePage",
+            "version": "0e14e8af4ab533b26bae9708eee37cbcff35d4a4bc4715ef0fb217aeb67dc3b1"
+          },
+          {
+            "kind": "function",
+            "node_id": "48aa4a7914bc7a34e845d692",
+            "path": "backend/tests/test_auth.py",
+            "repository": "apw-demo-project",
+            "symbol": "test_lifecycle",
+            "version": "1fba2a5af604eaf4683d27e7050a50bd59641491b56445a75a4f40542740531a"
+          }
+        ],
+        "description": "已登录用户访问登录页时跳转首页。",
+        "id": "ok",
+        "kind": "end",
+        "title": "显示敬请期待",
+        "x": 1112.0,
+        "y": 145.0
+      }
+    ],
+    "viewport": {
+      "x": 22.0,
+      "y": 42.0,
+      "zoom": 0.68
+    }
+  },
+  {
+    "edges": [
+      {
+        "id": "e0",
+        "label": "",
+        "source": "click",
+        "target": "post"
+      },
+      {
+        "id": "e1",
+        "label": "异常",
+        "source": "post",
+        "target": "failed"
+      },
+      {
+        "id": "e2",
+        "label": "受理",
+        "source": "post",
+        "target": "has"
+      },
+      {
+        "id": "e3",
+        "label": "是",
+        "source": "has",
+        "target": "delete"
+      },
+      {
+        "id": "e4",
+        "label": "否",
+        "source": "has",
+        "target": "clear"
+      },
+      {
+        "id": "e5",
+        "label": "",
+        "source": "delete",
+        "target": "clear"
+      },
+      {
+        "id": "e6",
+        "label": "",
+        "source": "clear",
+        "target": "done"
+      }
+    ],
+    "name": "退出登录",
+    "nodes": [
+      {
+        "bindings": [
+          {
+            "kind": "function",
+            "node_id": "78d81c0707015039a3db93d2",
+            "path": "frontend/src/features/auth/logout-button.tsx",
+            "repository": "apw-demo-project",
+            "symbol": "LogoutButton",
+            "version": "7f1e8040a36ec3f5664e49465a0c15ba9a4a16a0bbf2d4e71229f33b9ca8d251"
+          },
+          {
+            "kind": "function",
+            "node_id": "dc2f4cd69ef524b4828cd1a2",
+            "path": "frontend/src/features/auth/logout-button.tsx",
+            "repository": "apw-demo-project",
+            "symbol": "handleLogout",
+            "version": "7a6d71963cdc66f186a9d208bad9ea5da018c51bf3ec6b7fc6a09226577d81e2"
+          }
+        ],
+        "description": "提交期间禁用重复操作。",
+        "id": "click",
+        "kind": "start",
+        "title": "点击退出登录",
+        "x": 0.0,
+        "y": 145.0
+      },
+      {
+        "bindings": [
+          {
+            "kind": "function",
+            "node_id": "852b5ea2dee07100b3c30ab4",
+            "path": "frontend/src/features/auth/api.ts",
+            "repository": "apw-demo-project",
+            "symbol": "logout",
+            "version": "d7fce2374080ceb949c01725b1614b7ae6959d7371c07d63de5b6c0d0e8bd6c1"
+          },
+          {
+            "kind": "api",
+            "node_id": "d35dca7aab5dcd5fea13b5b4",
+            "path": "backend/app/modules/auth/router.py",
+            "repository": "apw-demo-project",
+            "symbol": "POST /logout",
+            "version": "bb88e7f3b6212f4dd53449ad9764b2b711f2c6e17b5d93215a9f1282e6f80791"
+          },
+          {
+            "kind": "function",
+            "node_id": "65ed22e2672c7eba44f18a5c",
+            "path": "backend/app/modules/auth/router.py",
+            "repository": "apw-demo-project",
+            "symbol": "require_origin",
+            "version": "57cda7b5ea8671b5fc98ea249b27a91191b8c67480b8c78ccebf7a192afeaba9"
+          }
+        ],
+        "description": "POST /api/v1/auth/logout，校验请求来源。",
+        "id": "post",
+        "kind": "api",
+        "title": "提交退出请求",
+        "x": 278.0,
+        "y": 145.0
+      },
+      {
+        "bindings": [
+          {
+            "kind": "function",
+            "node_id": "e3c0e079f72057fae0b72355",
+            "path": "backend/app/modules/auth/router.py",
+            "repository": "apw-demo-project",
+            "symbol": "logout",
+            "version": "bb88e7f3b6212f4dd53449ad9764b2b711f2c6e17b5d93215a9f1282e6f80791"
+          }
+        ],
+        "description": "无凭证也可安全退出。",
+        "id": "has",
+        "kind": "decision",
+        "title": "携带会话凭证？",
+        "x": 556.0,
+        "y": 145.0
+      },
+      {
+        "bindings": [
+          {
+            "kind": "function",
+            "node_id": "78d81c0707015039a3db93d2",
+            "path": "frontend/src/features/auth/logout-button.tsx",
+            "repository": "apw-demo-project",
+            "symbol": "LogoutButton",
+            "version": "7f1e8040a36ec3f5664e49465a0c15ba9a4a16a0bbf2d4e71229f33b9ca8d251"
+          },
+          {
+            "kind": "function",
+            "node_id": "55a6727dff6035c90249f48b",
+            "path": "frontend/src/features/auth/api.ts",
+            "repository": "apw-demo-project",
+            "symbol": "submit",
+            "version": "4864e75eee4d044e7bcc080dca1af338725c461cf4858a1c22cf381b8e12b36f"
+          }
+        ],
+        "description": "网络或服务异常时保留重试入口。",
+        "id": "failed",
+        "kind": "end",
+        "title": "提示退出失败",
+        "x": 556.0,
+        "y": 290.0
+      },
+      {
+        "bindings": [
+          {
+            "kind": "function",
+            "node_id": "9f5d38a075aac12bb225a8ee",
+            "path": "backend/app/modules/auth/service.py",
+            "repository": "apw-demo-project",
+            "symbol": "revoke_session",
+            "version": "8875b7d43450da5dd3a3cdb397f22e421406f79eb672f3d0b2f54f2188d00d79"
+          },
+          {
+            "kind": "function",
+            "node_id": "61f07d337c457101f8c440bb",
+            "path": "backend/tests/test_auth.py",
+            "repository": "apw-demo-project",
+            "symbol": "test_logout_only_here",
+            "version": "1c8f25f71727871a98e8628a272d9a28a9ca1be4fe8ebe3e03d1dc99f136a5d8"
+          }
+        ],
+        "description": "仅删除当前令牌对应记录，其他设备保持登录。",
+        "id": "delete",
+        "kind": "database",
+        "title": "撤销当前会话",
+        "x": 834.0,
+        "y": 0.0
+      },
+      {
+        "bindings": [
+          {
+            "kind": "function",
+            "node_id": "e3c0e079f72057fae0b72355",
+            "path": "backend/app/modules/auth/router.py",
+            "repository": "apw-demo-project",
+            "symbol": "logout",
+            "version": "bb88e7f3b6212f4dd53449ad9764b2b711f2c6e17b5d93215a9f1282e6f80791"
+          }
+        ],
+        "description": "删除 Cookie 并返回 204。",
+        "id": "clear",
+        "kind": "action",
+        "title": "清除浏览器凭证",
+        "x": 1112.0,
+        "y": 145.0
+      },
+      {
+        "bindings": [
+          {
+            "kind": "function",
+            "node_id": "dc2f4cd69ef524b4828cd1a2",
+            "path": "frontend/src/features/auth/logout-button.tsx",
+            "repository": "apw-demo-project",
+            "symbol": "handleLogout",
+            "version": "7a6d71963cdc66f186a9d208bad9ea5da018c51bf3ec6b7fc6a09226577d81e2"
+          },
+          {
+            "kind": "function",
+            "node_id": "d7475cc441d443d3e825d10a",
+            "path": "frontend/src/app/login/page.tsx",
+            "repository": "apw-demo-project",
+            "symbol": "LoginPage",
+            "version": "c940a01e300ecc9a1adb6b91939afc0e220603dbe2106c3c02ab4c93ac61b736"
+          },
+          {
+            "kind": "function",
+            "node_id": "48aa4a7914bc7a34e845d692",
+            "path": "backend/tests/test_auth.py",
+            "repository": "apw-demo-project",
+            "symbol": "test_lifecycle",
+            "version": "1fba2a5af604eaf4683d27e7050a50bd59641491b56445a75a4f40542740531a"
+          }
+        ],
+        "description": "重新访问首页需要登录。",
+        "id": "done",
+        "kind": "end",
+        "title": "返回登录页",
+        "x": 1390.0,
+        "y": 145.0
+      }
+    ],
+    "viewport": {
+      "x": 22.0,
+      "y": 42.0,
+      "zoom": 0.6
+    }
+  }
+]
