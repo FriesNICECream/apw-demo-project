@@ -9,8 +9,14 @@ from sqlalchemy.orm import Session
 from app.core.config import ALLOWED_ORIGINS, COOKIE_NAME, COOKIE_SECURE, SESSION_SECONDS
 from app.db.session import get_db
 
-from .schemas import Credentials, ErrorResponse, PublicUser
-from .service import authenticate, create_session, current_user, revoke_session
+from .schemas import Credentials, ErrorResponse, PublicUser, Registration
+from .service import (
+    authenticate,
+    create_session,
+    create_user,
+    current_user,
+    revoke_session,
+)
 
 router = APIRouter(
     prefix="/auth",
@@ -34,22 +40,44 @@ def require_origin(request: Request):
 
 # Per-process, sliding window for the local single-worker deployment.
 _attempts: dict[str, deque[float]] = {}
+_registration_attempts: dict[str, deque[float]] = {}
 _lock = Lock()
 
 
-def limit_login(request: Request):
+def check_limit(request: Request, history: dict[str, deque[float]], limit: int):
     address = request.client.host if request.client else "unknown"
     with _lock:
         now = monotonic()
-        for key in list(_attempts):
-            if _attempts[key][-1] <= now - 60:
-                del _attempts[key]
-        attempts = _attempts.setdefault(address, deque())
+        for key in list(history):
+            if history[key][-1] <= now - 60:
+                del history[key]
+        attempts = history.setdefault(address, deque())
         while attempts and attempts[0] <= now - 60:
             attempts.popleft()
-        if len(attempts) >= 30:
+        if len(attempts) >= limit:
             raise AuthError(429, "RATE_LIMITED", "尝试过于频繁，请稍后再试")
         attempts.append(now)
+
+
+def limit_login(request: Request):
+    check_limit(request, _attempts, 30)
+
+
+def limit_registration(request: Request):
+    check_limit(request, _registration_attempts, 5)
+
+
+@router.post(
+    "/register",
+    status_code=201,
+    dependencies=[Depends(require_origin), Depends(limit_registration)],
+    responses={status: {"model": ErrorResponse} for status in (409, 503)},
+)
+def register(registration: Registration, db: Database) -> PublicUser:
+    user = create_user(db, registration)
+    if user is None:
+        raise AuthError(409, "USERNAME_TAKEN", "用户名已被占用")
+    return PublicUser.model_validate(user)
 
 
 @router.post("/login", dependencies=[Depends(require_origin), Depends(limit_login)])
