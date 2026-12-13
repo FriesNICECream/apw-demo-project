@@ -8,10 +8,10 @@
         "path": "docs/auth.md",
         "repository": "apw-demo-project",
         "symbol": "auth.md",
-        "version": "2cd8b5a7c9ca489659946371f990737124c1f2ce753c3f674c8fe727cee0e276"
+        "version": "6875c9524603e19fe0d51a5b2649b080594272987f844b3de6f0aa7e4f0c6c07"
       }
     ],
-    "description": "管理用户名密码登录、会话和退出。",
+    "description": "管理用户注册、登录、会话恢复和退出。",
     "flows": [],
     "kind": "domain",
     "name": "用户认证",
@@ -23,11 +23,218 @@
     "bindings": [
       {
         "kind": "function",
+        "node_id": "a5257a95a836a8e8627a807a",
+        "path": "frontend/src/app/register/page.tsx",
+        "repository": "apw-demo-project",
+        "symbol": "RegisterPage",
+        "version": "71b9785072a0fc197c3c4de9eb527b5f59884422fb8ef0d8e0f6e46f159bd5ba"
+      },
+      {
+        "kind": "function",
+        "node_id": "0f7fe7cd9337c8cf8890a083",
+        "path": "frontend/src/features/auth/register-form.tsx",
+        "repository": "apw-demo-project",
+        "symbol": "RegisterForm",
+        "version": "e11d87101cd943aaa73c0f732e5becf8d0a04da6da82737a1eee63497ba79503"
+      },
+      {
+        "kind": "function",
+        "node_id": "4864d3d793e3476e0ba6346f",
+        "path": "frontend/src/features/auth/credential-field.tsx",
+        "repository": "apw-demo-project",
+        "symbol": "CredentialField",
+        "version": "a9d3aaff69c0f8737d5c7de6f793419414a498d1ae2a09a677f0d5bdffdbf359"
+      },
+      {
+        "kind": "function",
+        "node_id": "0d112beac369d5bc55e65eff",
+        "path": "frontend/src/features/auth/auth-card.tsx",
+        "repository": "apw-demo-project",
+        "symbol": "AuthCard",
+        "version": "c0c2e8059187e9ddbd61c4961f7f3fd73988e635177e54d74d035235fb9be5e2"
+      },
+      {
+        "kind": "function",
+        "node_id": "0b1cfb70670e0f89cd36ea51",
+        "path": "frontend/src/features/auth/api.ts",
+        "repository": "apw-demo-project",
+        "symbol": "registerUser",
+        "version": "fb01b4011d23963c7b609958f9b45696aaeb0eb08d878d471aba928764ee1059"
+      },
+      {
+        "kind": "api",
+        "node_id": "e7351dd81077ed3ae2aeab10",
+        "path": "backend/app/modules/auth/router.py",
+        "repository": "apw-demo-project",
+        "symbol": "POST /register",
+        "version": "d345bf1c3b042293c692882f24c8689c06d075b904ed719d7acf51c3049c69e3"
+      },
+      {
+        "kind": "function",
+        "node_id": "1b162ebfde8360c313f6880f",
+        "path": "backend/app/modules/auth/router.py",
+        "repository": "apw-demo-project",
+        "symbol": "register",
+        "version": "d345bf1c3b042293c692882f24c8689c06d075b904ed719d7acf51c3049c69e3"
+      },
+      {
+        "kind": "class",
+        "node_id": "e5159fa548b22e5181da9b08",
+        "path": "backend/app/modules/auth/schemas.py",
+        "repository": "apw-demo-project",
+        "symbol": "Registration",
+        "version": "391bcce5d9903475390ea96380b5050af951c372c1165c8b7c0a866279bbe7f8"
+      },
+      {
+        "kind": "function",
+        "node_id": "f66cc71f514fcad91e36feb8",
+        "path": "backend/app/modules/auth/router.py",
+        "repository": "apw-demo-project",
+        "symbol": "limit_registration",
+        "version": "24871eb557af537200fd5aac7de46b3948f65a5f08a2fd9780bb9db88d245a38"
+      },
+      {
+        "kind": "function",
+        "node_id": "61ad4c5e7770a22b6f0aad4e",
+        "path": "backend/app/modules/auth/service.py",
+        "repository": "apw-demo-project",
+        "symbol": "create_user",
+        "version": "c1b21502258b42cb313c41855508c73f7f9935648bb005b6ab3d18842161b1cd"
+      },
+      {
+        "kind": "function",
+        "node_id": "1aeca1d34715ade804589199",
+        "path": "backend/app/modules/users/repository.py",
+        "repository": "apw-demo-project",
+        "symbol": "insert_user",
+        "version": "bd6febcff018a5a3124cfcc7d01ab08defc7a47df08652cd4c0ca3cded43f04d"
+      },
+      {
+        "kind": "class",
+        "node_id": "c15882a314b5a93b198442a7",
+        "path": "backend/app/modules/users/models.py",
+        "repository": "apw-demo-project",
+        "symbol": "User",
+        "version": "3be298c0aac2da8584cab204100772a3ce21f35af3d8884befc04538d7e35bdb"
+      },
+      {
+        "kind": "function",
+        "node_id": "fadb31c37da394155c6adc34",
+        "path": "backend/app/core/security.py",
+        "repository": "apw-demo-project",
+        "symbol": "hash_password",
+        "version": "4a00c4f8464fcb096fcde5a393c5ab27cadf2a71d506ebfdeec42c14e4d41ad7"
+      },
+      {
+        "kind": "function",
+        "node_id": "88065c49a092ec292739ffe6",
+        "path": "backend/tests/test_auth.py",
+        "repository": "apw-demo-project",
+        "symbol": "test_register",
+        "version": "7aa422af6248c00dc83504391d3ab992ec91e6063020fbf9315b051e561074ed"
+      },
+      {
+        "kind": "function",
+        "node_id": "4bcd840f7a9a12ba2d74e838",
+        "path": "backend/tests/test_auth.py",
+        "repository": "apw-demo-project",
+        "symbol": "test_single_character_username",
+        "version": "7261512ed0b246b28523a409afbc2e37ff13184bd6a61bfa4b646eaf3263853e"
+      },
+      {
+        "kind": "function",
+        "node_id": "6e7a69cfcc3232614ead6dd0",
+        "path": "backend/tests/test_auth.py",
+        "repository": "apw-demo-project",
+        "symbol": "test_register_invalid",
+        "version": "041937e8ea659a791eba0f5bc8084c0424f5a2ffd2fad73d54cbdb37488e859e"
+      },
+      {
+        "kind": "function",
+        "node_id": "886a3392b163d6e4f49514da",
+        "path": "backend/tests/test_auth.py",
+        "repository": "apw-demo-project",
+        "symbol": "test_concurrent_registration",
+        "version": "0029f103446fb7830faa94e18e4ee4b6e78a5104d14c7df99b48a18e779b30c9"
+      },
+      {
+        "kind": "function",
+        "node_id": "83371b8b908a1e04ade02c69",
+        "path": "backend/tests/test_auth.py",
+        "repository": "apw-demo-project",
+        "symbol": "test_register_disabled",
+        "version": "dc8816ff22489bc88b69a5c70c08c6944b640a8d9ee5ba7847b30c0e07780369"
+      },
+      {
+        "kind": "function",
+        "node_id": "abc7146d6cb3822f547182c4",
+        "path": "backend/tests/test_auth.py",
+        "repository": "apw-demo-project",
+        "symbol": "test_register_preserves_session_and_case",
+        "version": "8756b3d7f7b9ecc67ce3ae895e9bbf530eab19c31ffdca9fde98b389bb401bce"
+      },
+      {
+        "kind": "function",
+        "node_id": "a83887af03349cbb350914e8",
+        "path": "backend/tests/test_auth.py",
+        "repository": "apw-demo-project",
+        "symbol": "test_registration_limits",
+        "version": "efbe32bb6a1d50824e0a9a8a4c8b52261caad16e890f5db2ff3b8033a0bb357c"
+      },
+      {
+        "kind": "function",
+        "node_id": "543d24b553c52f3ea7498319",
+        "path": "backend/tests/test_auth.py",
+        "repository": "apw-demo-project",
+        "symbol": "test_registration_failure",
+        "version": "46b083f14a8d6b8a48ecceb76b071bca59a65177855276da62e0323f8d1ef69c"
+      },
+      {
+        "kind": "function",
+        "node_id": "3ce5ed08ea969de2b1ac682f",
+        "path": "backend/tests/test_auth.py",
+        "repository": "apw-demo-project",
+        "symbol": "test_cli_registration",
+        "version": "2f9933417fbfbc737fac91090eef2832b84630ce7f61cb0d531b011699c0897f"
+      },
+      {
+        "kind": "file",
+        "node_id": "b2e9989f276d3aa13e6bb116",
+        "path": "e2e/register.spec.ts",
+        "repository": "apw-demo-project",
+        "symbol": "register.spec.ts",
+        "version": "68a1e34be8aed71a858e684f286b63f379c9bdb226b28d4b6f346c4be0720764"
+      },
+      {
+        "kind": "file",
+        "node_id": "ad208a679c021980f7c02067",
+        "path": "docs/auth.md",
+        "repository": "apw-demo-project",
+        "symbol": "auth.md",
+        "version": "6875c9524603e19fe0d51a5b2649b080594272987f844b3de6f0aa7e4f0c6c07"
+      }
+    ],
+    "description": "访客自助创建账号，成功后返回登录页。",
+    "flows": [
+      "用户注册流程"
+    ],
+    "kind": "feature",
+    "name": "用户注册",
+    "parent": [
+      "用户认证"
+    ],
+    "requirements": "requirements/67c25bc78d815f14fe1fcb5ab2379cae.md"
+  },
+  {
+    "archived": false,
+    "bindings": [
+      {
+        "kind": "function",
         "node_id": "d7475cc441d443d3e825d10a",
         "path": "frontend/src/app/login/page.tsx",
         "repository": "apw-demo-project",
         "symbol": "LoginPage",
-        "version": "c940a01e300ecc9a1adb6b91939afc0e220603dbe2106c3c02ab4c93ac61b736"
+        "version": "4604bf6d3af2ce33f669f9ea1ea76f24f841f1391d2ec65a92a703244043ff37"
       },
       {
         "kind": "function",
@@ -35,7 +242,7 @@
         "path": "frontend/src/features/auth/login-form.tsx",
         "repository": "apw-demo-project",
         "symbol": "LoginForm",
-        "version": "1641e54bed63831a2024fa30ccdcec10d5c014bbe116b3405c4a5112c7e313e2"
+        "version": "06160540e7fd65d1ad3a717b2f76db61f9e37700eb96e59e54c36ae9da3cebb1"
       },
       {
         "kind": "api",
@@ -107,7 +314,7 @@
         "path": "backend/tests/test_auth.py",
         "repository": "apw-demo-project",
         "symbol": "test_throttle",
-        "version": "ce0f79bd39baea9240e30841b9866943681445c6b2663263eb34b031286d97b7"
+        "version": "cf1cfacf43f808ee4dc1e7e92b14bbf9efd92e829c4da65448200686e478262c"
       },
       {
         "kind": "file",
