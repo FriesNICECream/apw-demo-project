@@ -1,6 +1,6 @@
 # apw-demo-project
 
-可独立启动的中文 Web 应用。首版支持账号登录、会话恢复、敬请期待页和退出。无需 APW、Docker 或外部认证服务。
+可独立启动的中文 Web 应用。支持自助注册、账号登录、会话恢复、敬请期待页和退出。无需 APW、Docker 或外部认证服务。
 
 ## 本地运行
 
@@ -18,7 +18,7 @@ cp backend/.env.example backend/.env
 chmod 600 backend/.env
 ```
 
-将 backend/.env 中的 PASSWORD 替换成角色密码，特殊字符需要 URL 编码。不要提交环境文件。安装依赖、迁移开发库并交互创建账号。
+将 backend/.env 中的 PASSWORD 替换成角色密码，特殊字符需要 URL 编码。不要提交环境文件。安装依赖并迁移开发库。
 
 ```sh
 pnpm --dir frontend install --frozen-lockfile
@@ -26,7 +26,6 @@ pnpm --dir e2e install --frozen-lockfile
 cd backend
 uv sync --locked
 uv run alembic upgrade head
-uv run python -m app.create_user demo
 ```
 
 ### 启动与停止
@@ -41,7 +40,9 @@ cd backend && uv run uvicorn app.main:app --host 127.0.0.1 --port 8900
 pnpm --dir frontend dev
 ```
 
-打开 [登录页](http://localhost:3200/login) 或 [接口文档](http://127.0.0.1:8900/docs)。页面通过 Next.js 同源代理调用后端。交互式写请求应从受信任的前端来源发起。不要在同一次登录中混用 localhost 和 127.0.0.1。
+打开 [登录页](http://localhost:3200/login)，点击「立即注册」进入[注册页](http://localhost:3200/register)。创建账号后返回登录页，使用新账号登录。也可在 backend 目录运行 `uv run python -m app.create_user demo` 交互建号。
+
+页面通过 Next.js 同源代理调用后端。可查阅[接口文档](http://127.0.0.1:8900/docs)。交互式写请求应从受信任的前端来源发起。不要在同一次登录中混用 localhost 和 127.0.0.1。
 
 ## 验证
 
