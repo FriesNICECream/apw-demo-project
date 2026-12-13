@@ -12,6 +12,8 @@ function registration(page: Page) {
     confirmation,
     submit: page.getByRole("button", { name: "注册", exact: true }),
     async fill(name: string, secret: string, repeat = secret) {
+      // 登录页也有用户名和密码，等待注册页独有的字段出现。
+      await expect(confirmation).toBeVisible();
       await username.fill(name);
       await password.fill(secret);
       await confirmation.fill(repeat);
@@ -35,7 +37,7 @@ test("从登录页注册，重名不覆盖账号，手动登录后恢复会话�
   const response = await created;
   expect(response.status()).toBe(201);
   expect(Object.keys(response.request().postDataJSON()).sort()).toEqual(["password", "username"]);
-  expect(await response.json()).toEqual({ id: expect.any(String), username: name });
+  // 跳转会释放响应体，公开字段由后端 test_register 校验。
   await expect(page).toHaveURL("/login?registered=1");
   await expect(page.getByText("注册成功，请登录")).toBeVisible();
   expect((await page.request.get("/api/v1/auth/me")).status()).toBe(401);
