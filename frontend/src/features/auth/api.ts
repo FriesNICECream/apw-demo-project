@@ -1,6 +1,6 @@
 const unavailable = "暂时无法连接服务，请稍后重试";
 
-async function submit(action: "login" | "logout", body?: string) {
+async function submit(action: "login" | "logout" | "register", body?: string) {
   try {
     const response = await fetch("/api/v1/auth/" + action, {
       method: "POST",
@@ -15,10 +15,12 @@ async function submit(action: "login" | "logout", body?: string) {
       return null;
     }
     if (action === "login" && response.status === 200) return null;
+    if (action === "register" && response.status === 201) return null;
     if (response.status >= 500) return unavailable;
     const error = await response.json();
     return typeof error.message === "string" && error.message ? error.message : unavailable;
   } catch {
+    if (action === "register") return "暂时无法连接服务，注册结果未知，请先尝试登录";
     return unavailable;
   }
 }
@@ -29,4 +31,8 @@ export function login(credentials: { username: string; password: string }) {
 
 export function logout() {
   return submit("logout");
+}
+
+export function registerUser(credentials: { username: string; password: string }) {
+  return submit("register", JSON.stringify(credentials));
 }
